@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mutandex Store</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body {
+      background: linear-gradient(180deg, #000 0%, #111 100%);
+      color: white;
+      padding: 20px;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .header h1 {
+      color: #ff6a00;
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+    .header p {
+      color: #fff;
+      opacity: 0.85;
+    }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .card {
+      background: #fff;
+      color: #111;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+    }
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      background: #eee;
+    }
+    .card-content {
+      padding: 14px;
+    }
+    .card h3 {
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+    .price {
+      color: #d60000;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+    .btn {
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+      background: #ff6a00;
+      color: white;
+      text-decoration: none;
+      padding: 10px;
+      border-radius: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Mutandex Store</h1>
+    <p>Juguetes de colección</p>
+  </div>
+
+  <div class="products" id="products"></div>
+
+  <script>
+    const instagramUrl = "https://instagram.com/mutandex.store";
+
+    const products = [
+      { name: "Flygon", price: "SIN STOCK", image: "https://via.placeholder.com/400x400?text=Flygon" },
+      { name: "Jigglypuff", price: "$7.000", image: "https://via.placeholder.com/400x400?text=Jigglypuff" },
+      { name: "Darumaka", price: "$7.000", image: "https://via.placeholder.com/400x400?text=Darumaka" },
+      { name: "Eevee", price: "$7.000", image: "https://via.placeholder.com/400x400?text=Eevee" },
+      { name: "Clefairy", price: "$7.000", image: "https://via.placeholder.com/400x400?text=Clefairy" },
+      { name: "Charmander", price: "SIN STOCK", image: "https://via.placeholder.com/400x400?text=Charmander" },
+      { name: "Bulbasaur", price: "SIN STOCK", image: "https://via.placeholder.com/400x400?text=Bulbasaur" },
+      { name: "Sirfetch'd", price: "$20.000", image: "https://via.placeholder.com/400x400?text=Sirfetchd" },
+      { name: "Ponyta de Galar", price: "SIN STOCK", image: "https://via.placeholder.com/400x400?text=Ponyta" },
+      { name: "Gastly", price: "$35.000", image: "https://via.placeholder.com/400x400?text=Gastly" },
+      { name: "Pikachu", price: "$5.000", image: "https://via.placeholder.com/400x400?text=Pikachu" },
+      { name: "Oshawott", price: "SIN STOCK", image: "https://via.placeholder.com/400x400?text=Oshawott" },
+      { name: "Electivire", price: "SIN STOCK", image: "https://via.placeholder.com/400x400?text=Electivire" },
+      { name: "Entei", price: "$20.000", image: "https://via.placeholder.com/400x400?text=Entei" },
+      { name: "Decidueye", price: "$30.000", image: "https://via.placeholder.com/400x400?text=Decidueye" },
+      { name: "Mewtwo", price: "$20.000", image: "https://via.placeholder.com/400x400?text=Mewtwo" },
+      { name: "Mega Charizard", price: "$80.000", image: "https://via.placeholder.com/400x400?text=Mega+Charizard" },
+      { name: "Inteleon", price: "SIN STOCK", image: "https://via.placeholder.com/400x400?text=Inteleon" },
+      { name: "Psyduck", price: "$15.000", image: "https://via.placeholder.com/400x400?text=Psyduck" },
+      { name: "Dialga", price: "$5.000", image: "https://via.placeholder.com/400x400?text=Dialga" },
+      { name: "Carvanha", price: "$15.000", image: "https://via.placeholder.com/400x400?text=Carvanha" },
+      { name: "Marowak de Alola", price: "$20.000", image: "https://via.placeholder.com/400x400?text=Marowak" },
+      { name: "Togedemaru", price: "SIN STOCK", image: "https://via.placeholder.com/400x400?text=Togedemaru" },
+      { name: "Tepig", price: "$7.000", image: "https://via.placeholder.com/400x400?text=Tepig" },
+      { name: "Litwick", price: "$5.000", image: "https://via.placeholder.com/400x400?text=Litwick" },
+      { name: "Morpeko", price: "SIN STOCK", image: "https://via.placeholder.com/400x400?text=Morpeko" },
+      { name: "Blaziken", price: "$35.000", image: "https://via.placeholder.com/400x400?text=Blaziken" },
+      { name: "Yamper", price: "$7.000", image: "https://via.placeholder.com/400x400?text=Yamper" },
+      { name: "Froakie", price: "$7.000", image: "https://via.placeholder.com/400x400?text=Froakie" },
+      { name: "Wooloo", price: "$7.000", image: "https://via.placeholder.com/400x400?text=Wooloo" }
+    ];
+
+    const container = document.getElementById('products');
+
+    products.forEach(product => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <img src="${product.image}" alt="${product.name}">
+        <div class="card-content">
+          <h3>${product.name}</h3>
+          <div class="price">${product.price}</div>
+          <a class="btn" href="${instagramUrl}?utm_source=product_page" target="_blank">Consultar</a>
+        </div>
+      `;
+      container.appendChild(card);
+    });
+  </script>
+</body>
+</html>
